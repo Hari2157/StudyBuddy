@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddy | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+            <div class="brand-copy">
+                <h2>StudyBuddy</h2>
+                <p>Study smarter, not harder.</p>
+            </div>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" title="Toggle menu">☰</button>
+
+        <nav class="nav">
+            <button class="nav-item active" data-section="dashboard"><span>🏠</span><b>Dashboard</b></button>
+            <button class="nav-item" data-section="subjects"><span>📚</span><b>Subjects</b></button>
+            <button class="nav-item" data-section="tasks"><span>✅</span><b>Tasks</b></button>
+            <button class="nav-item" data-section="timer"><span>⏱️</span><b>Study Timer</b></button>
+            <button class="nav-item" data-section="progress"><span>📊</span><b>Progress</b></button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="logout-btn"><span>↪</span><b>Logout</b></button>
+            <small>StudyBuddy v1.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Good Morning! 👋</h1>
+                <p id="pageSubtitle">Let's make today productive.</p>
+            </div>
+            <div class="profile">
+                <span class="profile-avatar">👤</span>
+                <span id="loggedUser">Student</span>
+            </div>
+        </header>
+
+        <section id="dashboard" class="page-section active">
+            <div class="stats">
+                <div class="stat-card"><span>⏱️</span><div><h3 id="studyHours">0 hrs</h3><p>Study Time</p></div></div>
+                <div class="stat-card"><span>✅</span><div><h3 id="completedCount">0</h3><p>Tasks Completed</p></div></div>
+                <div class="stat-card"><span>📝</span><div><h3 id="pendingCount">0</h3><p>Pending Tasks</p></div></div>
+                <div class="stat-card"><span>📈</span><div><h3 id="progressPercentage">0%</h3><p>Overall Progress</p></div></div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-head">
+                        <div><h2>Today's Tasks</h2><p>Stay organized and focused.</p></div>
+                        <button class="primary-btn" id="openTaskModal">+ Add Task</button>
+                    </div>
+                    <div id="dashboardTasks" class="task-list"></div>
+                </div>
+
+                <div class="card quick-card">
+                    <div class="card-head"><div><h2>Quick Study</h2><p>Start a focused session.</p></div></div>
+                    <div class="quick-timer"><strong id="miniTimer">25:00</strong><button class="primary-btn" id="quickStart">Start Session</button></div>
+                </div>
+            </div>
+
+            <div class="motivation">
+                <span>💡</span>
+                <div><h3>Today's Motivation</h3><p id="motivationText">Small progress every day leads to big results.</p></div>
+            </div>
+        </section>
+
+        <section id="subjects" class="page-section">
+            <div class="section-head"><div><h2>My Subjects 📚</h2><p>Manage the subjects you are currently studying.</p></div><button class="primary-btn" id="addSubjectBtn">+ Add Subject</button></div>
+            <div id="subjectsGrid" class="subjects-grid"></div>
+        </section>
+
+        <section id="tasks" class="page-section">
+            <div class="section-head"><div><h2>Task Manager ✅</h2><p>Create and manage your academic tasks.</p></div><button class="primary-btn" id="openTaskModal2">+ Add Task</button></div>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <div id="allTasks" class="task-list"></div>
+        </section>
+
+        <section id="timer" class="page-section">
+            <div class="timer-card">
+                <h2>Study Timer ⏱️</h2>
+                <p>Use focused sessions to build a consistent study routine.</p>
+                <div class="timer-circle"><span id="mainTimer">25:00</span></div>
+                <div class="timer-controls">
+                    <button class="primary-btn" id="startTimer">▶ Start</button>
+                    <button class="secondary-btn" id="pauseTimer">⏸ Pause</button>
+                    <button class="secondary-btn" id="resetTimer">↻ Reset</button>
+                </div>
+                <p class="timer-note">25-minute focus session • Take a short break afterwards.</p>
+            </div>
+        </section>
+
+        <section id="progress" class="page-section">
+            <div class="progress-grid">
+                <div class="progress-card">
+                    <h3>Task Completion</h3>
+                    <div class="progress-bar"><div id="taskProgressBar"></div></div>
+                    <p id="taskProgressText">0% completed</p>
+                </div>
+                <div class="progress-card">
+                    <h3>Total Study Time</h3>
+                    <div class="big-number"><span id="progressStudyTime">0</span><small>minutes</small></div>
+                    <p>Keep building your study routine!</p>
+                </div>
+                <div class="progress-card">
+                    <h3>Productivity Goal</h3>
+                    <div class="goal-circle"><span id="goalPercentage">0%</span></div>
+                    <p>Daily goal completion</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="modal" id="taskModal">
+    <div class="modal-box">
+        <div class="modal-head"><h2>Add New Task</h2><button class="close-btn" id="closeTaskModal">×</button></div>
+        <form id="taskForm">
+            <label>Task Name</label>
+            <input id="taskName" required placeholder="Example: Complete Java Assignment">
+            <label>Subject</label>
+            <select id="taskSubject" required><option value="">Select Subject</option></select>
+            <label>Deadline</label>
+            <input type="date" id="taskDate" required>
+            <label>Priority</label>
+            <div class="priority-options">
+                <label><input type="radio" name="priority" value="Low"> Low</label>
+                <label><input type="radio" name="priority" value="Medium" checked> Medium</label>
+                <label><input type="radio" name="priority" value="High"> High</label>
+            </div>
+            <button class="primary-btn full-btn" type="submit">Add Task</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="subjectModal">
+    <div class="modal-box">
+        <div class="modal-head"><h2>Add Subject</h2><button class="close-btn" id="closeSubjectModal">×</button></div>
+        <form id="subjectForm">
+            <label>Subject Name</label>
+            <input id="subjectName" required placeholder="Example: Computer Networks">
+            <label>Category</label>
+            <select id="subjectColor">
+                <option value="blue">Core Subject</option>
+                <option value="green">Programming</option>
+                <option value="purple">Language</option>
+                <option value="orange">Project</option>
+            </select>
+            <button class="primary-btn full-btn" type="submit">Add Subject</button>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="js/script.js"></script>
+</body>
+</html>
